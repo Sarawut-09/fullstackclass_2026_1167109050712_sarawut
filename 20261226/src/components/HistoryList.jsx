@@ -1,57 +1,65 @@
+function PixelEmerald() {
+  return (
+    <svg className="mc-emerald-icon" viewBox="0 0 10 12" shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="0" width="4" height="1" fill="#14532d" />
+      <rect x="2" y="1" width="1" height="1" fill="#14532d" />
+      <rect x="7" y="1" width="1" height="1" fill="#14532d" />
+      <rect x="1" y="2" width="1" height="8" fill="#14532d" />
+      <rect x="8" y="2" width="1" height="8" fill="#14532d" />
+      <rect x="2" y="10" width="1" height="1" fill="#14532d" />
+      <rect x="7" y="10" width="1" height="1" fill="#14532d" />
+      <rect x="3" y="11" width="4" height="1" fill="#14532d" />
+      <rect x="3" y="1" width="4" height="10" fill="#22c55e" />
+      <rect x="2" y="2" width="6" height="8" fill="#22c55e" />
+      <rect x="3" y="2" width="2" height="4" fill="#86efac" />
+      <rect x="3" y="2" width="1" height="2" fill="#ecfdf5" />
+      <rect x="6" y="6" width="1" height="3" fill="#15803d" />
+    </svg>
+  )
+}
+
 function HistoryList({ items, onClear, onRemoveItem, onSelectItem }) {
   return (
-    <aside className="history-panel" aria-label="ประวัติการคำนวณ">
-      <div className="history-header">
-        <div className="history-title-wrap">
-          <svg
-            className="history-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <polyline points="12 7 12 12 15.5 14" />
-          </svg>
-          <h2 className="history-title">
-            History <span className="history-count">({items.length})</span>
+    <section className="mc-history" aria-label="ประวัติผลลัพธ์การคำนวณ">
+      <div className="mc-history-header">
+        <div className="mc-history-title-wrap">
+          <PixelEmerald />
+          <h2 className="mc-history-title">
+            History <span className="mc-history-count">({items.length})</span>
           </h2>
         </div>
 
         {items.length > 0 && (
-          <button type="button" className="clear-btn" onClick={onClear}>
-            ล้างประวัติ
+          <button type="button" className="mc-clear-btn" onClick={onClear}>
+            Clear
           </button>
         )}
       </div>
 
       {items.length === 0 ? (
-        <div className="history-empty">
-          <p>ยังไม่มีรายการคำนวณ</p>
-          <span>ผลลัพธ์จะแสดงที่นี่ เช่น 1 + 1 = 2</span>
+        <div className="mc-history-empty" aria-label="ยังไม่มีรายการประวัติ">
+          <span className="mc-empty-example">1 + 1 = 2</span>
+          <span className="mc-empty-example">2 + 3 = 5</span>
         </div>
       ) : (
-        <ul className="history-list">
+        <ul className="mc-history-list">
           {items.map((item, index) => (
-            <li key={item.id} className="history-item">
+            <li key={item.id} className="mc-history-item">
               <button
                 type="button"
-                className="history-item-content"
+                className="mc-history-item-btn"
                 onClick={() => onSelectItem && onSelectItem(item)}
-                title="คลิกเพื่อนำค่ากลับมาคำนวณ"
+                title="คลิกเพื่อดึงค่ากลับมาคำนวณ"
               >
-                <span className="history-index">#{index + 1}</span>
-                <span className="history-expression">
+                <span className="mc-history-index">#{index + 1}</span>
+                <span className="mc-history-expression">
                   {item.firstValue} {item.operator} {item.secondValue} ={' '}
-                  <strong className="history-result">{item.result}</strong>
+                  <strong className="mc-history-result">{item.result}</strong>
                 </span>
               </button>
               <button
                 type="button"
-                className="delete-item-btn"
+                className="mc-delete-btn"
                 onClick={() => onRemoveItem(item.id)}
                 aria-label={`ลบรายการ ${item.firstValue} ${item.operator} ${item.secondValue} = ${item.result}`}
                 title="ลบรายการนี้"
@@ -62,7 +70,7 @@ function HistoryList({ items, onClear, onRemoveItem, onSelectItem }) {
           ))}
         </ul>
       )}
-    </aside>
+    </section>
   )
 }
 
